@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fallout: New Vegas — Hardcore T-51b & Heavy Flamer Modding Checklist</title>
+  <style>
+    :root {
+      --bg: #0e110e;
+      --panel: #151a14;
+      --panel-2: #1b2219;
+      --border: #2c3b27;
+      --amber: #f5b642;
+      --amber-dim: #b58225;
+      --green: #4ade80;
+      --cyan: #38bdf8;
+      --red: #f87171;
+      --text: #e5eadf;
+      --muted: #9aa894;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #182015 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 17, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--amber);
+      letter-spacing: 0.4px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .stat-pill {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .stat-pill span {
+      color: var(--amber);
+    }
+    .stat-pill.over span {
+      color: var(--red);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    button.active {
+      background: var(--amber);
+      color: #111;
+      border-color: var(--amber);
+    }
+    .vortex-banner {
+      background: rgba(245, 182, 66, 0.08);
+      border: 1px solid var(--amber-dim);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+    }
+    .vortex-banner strong {
+      color: var(--amber);
+    }
+    .category {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .cat-header {
+      padding: 14px 18px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .cat-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin: 0;
+    }
+    .cat-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+    .cat-count {
+      font-size: 0.82rem;
+      color: var(--green);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .mod-list {
+      padding: 6px 14px 12px;
+    }
+    .mod-row {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(44, 59, 39, 0.45);
+    }
+    .mod-row:last-child {
+      border-bottom: none;
+    }
+    .mod-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+    .mod-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .mod-name a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .mod-name a:hover {
+      color: var(--amber);
+      text-decoration: underline;
+    }
+    .mod-notes {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .b-essential { background: rgba(74, 222, 128, 0.15); color: var(--green); border: 1px solid rgba(74, 222, 128, 0.35); }
+    .b-recommended { background: rgba(56, 189, 248, 0.15); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .b-optional { background: rgba(154, 168, 148, 0.15); color: var(--muted); border: 1px solid rgba(154, 168, 148, 0.35); }
+    .b-sinitar { background: rgba(44, 59, 39, 0.6); color: #b7e4c7; }
+    .b-external { background: rgba(245, 182, 66, 0.18); color: var(--amber); border: 1px solid rgba(245, 182, 66, 0.4); }
+    .b-cut { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.4); }
+    .b-plugin { background: rgba(255,255,255,0.06); color: var(--muted); }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .mod-row { grid-template-columns: 26px 1fr; }
+      .badges { grid-column: 2; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>FALLOUT: NEW VEGAS — HARDCORE T-51b &amp; HEAVY FLAMER CHECKLIST</h1>
+        <div class="subtitle">Curated for Cut Content, Cycling Weather, Living Encounters &amp; Brutal Combat • Budget: 245 Mods</div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill" id="modCounter">Selected: <span>0</span> / 245</div>
+        <div class="stat-pill" id="pluginCounter">Est. Plugins: <span>0</span> / 255</div>
+        <div class="stat-pill" id="externalCounter">Not on Sinitar: <span>0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="vortex-banner">
+      <strong>Vortex &amp; Budget Notes:</strong> Total curated list is <strong>193 mods</strong> (well inside your <strong>245</strong> budget).
+      Mods tagged <span class="badge b-external">Not on Sinitar</span> are modern/specialized recommendations that exist on Nexus Mods but are not listed on Sinitar's U.L.T.I.M.A.T.E. page.
+      For <strong>Vortex</strong>: extract <em>xNVSE</em>, <em>4GB Patcher</em>, <em>NVHR</em>, <em>Ogg Vorbis</em>, and <em>ENB Binaries</em> directly into your FNV root folder; install everything else through Vortex, deploy, and sort with <strong>LOOT</strong>.
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search mods, tags (e.g. flamer, T-51b, cut, weather)..." />
+      <div class="btn-group" id="filterGroup">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="cut">Cut Content</button>
+        <button data-filter="external">Not on Sinitar</button>
+        <button data-filter="pa">Power Armor / T-51b</button>
+        <button data-filter="flamer">Flamer / Fire</button>
+        <button data-filter="essential">Essential Only</button>
+      </div>
+      <div class="btn-group">
+        <button id="btnSelectRecommended">Select Recommended</button>
+        <button id="btnClearAll">Clear All</button>
+        <button id="btnExport">Export Checklist (.txt)</button>
+      </div>
+    </div>
+
+    <div id="categoriesContainer"></div>
+  </div>
+
+  <script>
+    const DATA = [
+  {
+    "id": "cat-stability",
+    "title": "01. Core Stability, Bugfixes & Vortex Essentials",
+    "desc": "Required foundation before installing any gameplay or visual mods. Note: Items marked 'Root Folder' must be extracted directly into your Fallout New Vegas game folder (where FalloutNV.exe lives), NOT via Vortex.",
+    "mods": [
+      {
+        "id": "mod-1",
+        "name": "xNVSE (New Vegas Script Extender)",
+        "url": "https://github.com/xNVSE/NVSE/releases",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "Root Folder install. Always launch FNV via nvse_loader.exe (add as a tool in Vortex).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-2",
+        "name": "FNV 4GB Patcher",
+        "url": "https://www.nexusmods.com/newvegas/mods/62552",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "Root Folder install. Unlocks 4GB RAM for FNV (supports Steam & GOG).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-3",
+        "name": "New Vegas Tick Fix (NVTF)",
+        "url": "https://www.nexusmods.com/newvegas/mods/66537",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern Windows 10/11 replacement for the outdated New Vegas Stutter Remover (NVSR), which causes crashes on Win10/11.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-4",
+        "name": "FNV Mod Limit Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/68714",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Raises the effective plugin limit to 255 and eliminates the engine's mod-limit slowdown/bug.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-5",
+        "name": "New Vegas Heap Replacer (NVHR)",
+        "url": "https://www.nexusmods.com/newvegas/mods/69779",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "Root Folder install. Dramatically reduces stuttering and improves memory allocation.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-6",
+        "name": "New Vegas Anti Crash (NVAC)",
+        "url": "https://www.nexusmods.com/newvegas/mods/53635",
+        "slots": 0,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Reduces engine crashes. (Note: Some modern NVTF setups skip NVAC, but it remains useful for heavy ENB/scripted setups.)",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-7",
+        "name": "JIP LN NVSE Plugin",
+        "url": "https://www.nexusmods.com/newvegas/mods/58277",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Required NVSE framework for nearly all modern gameplay, UI, and cut-content mods.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-8",
+        "name": "JohnnyGuitar NVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/66927",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Core NVSE script extender plugin required by modern mods.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-9",
+        "name": "ShowOff xNVSE Plugin",
+        "url": "https://www.nexusmods.com/newvegas/mods/72541",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Required by many modern UI, combat, and B42/PA mods.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-10",
+        "name": "SUP NVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/73160",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Extended NVSE functions for modern immersion and HUD mods.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-11",
+        "name": "AnhNVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/74012",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NVSE plugin required by modern animation and gameplay tweaks.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-12",
+        "name": "kNVSE Animation Plugin",
+        "url": "https://www.nexusmods.com/newvegas/mods/71336",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Enables per-weapon custom animations (essential for Hit's Anims, B42, and heavy weapons).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-13",
+        "name": "Base Object Swapper",
+        "url": "https://www.nexusmods.com/newvegas/mods/83934",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Allows seamless world-object replacements without heavy ESP conflicts.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-14",
+        "name": "Yukichigai Unofficial Patch (YUP)",
+        "url": "https://www.nexusmods.com/newvegas/mods/51664",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Fixes thousands of vanilla bugs, broken quests, and restores minor broken content.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-15",
+        "name": "Unofficial Patch NVSE Plus",
+        "url": "https://www.nexusmods.com/newvegas/mods/71239",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Companion bugfix patch to YUP using NVSE.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-16",
+        "name": "lStewieAl's Tweaks and Engine Fixes",
+        "url": "https://www.nexusmods.com/newvegas/mods/66347",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Hundreds of configurable QoL, hardcore, and engine fixes via INI/MCM.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-17",
+        "name": "Infinite Loading Screen Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/70964",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes infinite loading screens.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-18",
+        "name": "Combat Lag Fix (NVSE)",
+        "url": "https://www.nexusmods.com/newvegas/mods/71973",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes frame drops during VATS and heavy combat.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-19",
+        "name": "ActorCause Save Bloat Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/80666",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Prevents long-playthrough save bloat.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-20",
+        "name": "zlib Updated - NVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/85267",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Faster save/load compression.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-21",
+        "name": "Asterra's Many Fixes",
+        "url": "https://www.nexusmods.com/newvegas/mods/67070",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes hundreds of overlooked vanilla mesh/record issues.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-22",
+        "name": "Logic and Consistency Fixes",
+        "url": "https://www.nexusmods.com/newvegas/mods/67168",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes quest and dialogue logic inconsistencies.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-23",
+        "name": "Navmesh Fixes and Improvements",
+        "url": "https://www.nexusmods.com/newvegas/mods/62041",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Helps NPCs and companions navigate without getting stuck.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-24",
+        "name": "NV Compatibility Skeleton",
+        "url": "https://www.nexusmods.com/newvegas/mods/68776",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Required skeleton for custom animations and Power Armor mods.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-25",
+        "name": "UIO - User Interface Organizer",
+        "url": "https://www.nexusmods.com/newvegas/mods/57174",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Manages all HUD/UI mods cleanly.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-26",
+        "name": "The Mod Configuration Menu (MCM)",
+        "url": "https://www.nexusmods.com/newvegas/mods/42507",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "In-game mod settings menu.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-27",
+        "name": "Ogg Vorbis Libraries",
+        "url": "https://www.nexusmods.com/newvegas/mods/61265",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "Root Folder install. Improves audio decoding performance.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-28",
+        "name": "Improved Console (NVSE)",
+        "url": "https://www.nexusmods.com/newvegas/mods/70801",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Better in-game console for debugging.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-29",
+        "name": "FNVEdit & LOOT",
+        "url": "https://www.nexusmods.com/newvegas/mods/34703",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "External tools for sorting load order (LOOT) and conflict resolution (FNVEdit).",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-cut",
+    "title": "02. Cut & Lost Content (Highest Priority)",
+    "desc": "Restores cut locations, NPCs, quests, items, and environmental details that Obsidian had to cut due to the 18-month development cycle.",
+    "mods": [
+      {
+        "id": "mod-30",
+        "name": "Uncut Wasteland",
+        "url": "https://www.nexusmods.com/newvegas/mods/56625",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores cut scenery, NPCs, clutter, and world details across the Mojave.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-31",
+        "name": "FPGE - Functional Post Game Ending",
+        "url": "https://www.nexusmods.com/newvegas/mods/66726",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Lets you keep playing after Hoover Dam with a reactive world reflecting your ending.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-32",
+        "name": "Prerelease Restored",
+        "url": "https://www.nexusmods.com/newvegas/mods/64450",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores prerelease/cut world objects and details.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-33",
+        "name": "High Noon Restored",
+        "url": "https://www.nexusmods.com/newvegas/mods/67636",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores the intended High Noon imagespace lighting.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-34",
+        "name": "Lucky 38 Climate Cut Content",
+        "url": "https://www.nexusmods.com/newvegas/mods/64413",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores cut climate/weather visuals for the Lucky 38.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-35",
+        "name": "Equipment Restoration Project",
+        "url": "https://www.nexusmods.com/newvegas/mods/43875",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores cut weapons, armors, and equipment to the Mojave.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-36",
+        "name": "Swimming and Rebreather Restoration",
+        "url": "https://www.nexusmods.com/newvegas/mods/65049",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "Restores cut swimming and rebreather sound effects.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-37",
+        "name": "New Vegas Uncut 1 - Rotface to Riches",
+        "url": "https://www.nexusmods.com/newvegas/mods/45799",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut Freeside quest/interactions.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-38",
+        "name": "New Vegas Uncut 2 - A Koch and Bohr Story",
+        "url": "https://www.nexusmods.com/newvegas/mods/46048",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut Camp Golf NPCs and dialogue.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-39",
+        "name": "New Vegas Uncut 3 - A Van Graff Scorned",
+        "url": "https://www.nexusmods.com/newvegas/mods/45991",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut Van Graff quest outcomes.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-40",
+        "name": "New Vegas Uncut 4 - A Thorny Situation",
+        "url": "https://www.nexusmods.com/newvegas/mods/46158",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut Thorn quest & characters.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-41",
+        "name": "New Vegas Uncut 5 - A Wilder Wasteland",
+        "url": "https://www.nexusmods.com/newvegas/mods/46166",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut Wild Wasteland encounters.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-42",
+        "name": "New Vegas Uncut 6 - If It Wasn't For Betsy",
+        "url": "https://www.nexusmods.com/newvegas/mods/46458",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut 1st Recon dialogue/quest details.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-43",
+        "name": "Outside Bets (New Vegas Uncut 8)",
+        "url": "https://www.nexusmods.com/newvegas/mods/46648",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Restores cut NPCs, casino gamblers, and Mojave Outpost/Freeside content.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-44",
+        "name": "Simple Open Freeside",
+        "url": "https://www.nexusmods.com/newvegas/mods/73128",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern, stable restoration of seamless Freeside without loading gates.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-45",
+        "name": "Simple Open Strip",
+        "url": "https://www.nexusmods.com/newvegas/mods/73127",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "cut"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern, stable restoration of the seamless New Vegas Strip.",
+        "onSinitar": false,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-enb",
+    "title": "03. ENB (Gritty Look + Better Interiors)",
+    "desc": "Pick ONE ENB preset below (plus the two ENB fixes). Rudy ENB and ENB of the Apocalypse are top choices for a gritty wasteland with rich, atmospheric interiors.",
+    "mods": [
+      {
+        "id": "mod-46",
+        "name": "ENB Binaries (v0.451+)",
+        "url": "http://enbdev.com/download_mod_falloutnv.htm",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "vortex"
+        ],
+        "notes": "Root Folder install (d3d9.dll + enbhost.exe). Required for any ENB preset.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-47",
+        "name": "ENB Hair Fixes",
+        "url": "https://www.nexusmods.com/newvegas/mods/68942",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes hair transparency issues with ENB.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-48",
+        "name": "ENB Ceiling Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/70926",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes glowing/broken interior ceilings under ENB.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-49",
+        "name": "Rudy ENB for Fallout New Vegas",
+        "url": "https://www.nexusmods.com/newvegas/mods/55076",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Pick 1 ENB: Gritty, cinematic Mojave tones with great interior lighting.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-50",
+        "name": "The ENB of the Apocalypse",
+        "url": "https://www.nexusmods.com/newvegas/mods/50782",
+        "slots": 0,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Pick 1 ENB: Very gritty, desaturated wasteland look.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-51",
+        "name": "Dreary ENB",
+        "url": "https://www.nexusmods.com/newvegas/mods/60765",
+        "slots": 0,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Pick 1 ENB: Bleak, harsh, atmospheric wasteland aesthetic.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-52",
+        "name": "Broken Paradise ENB",
+        "url": "https://www.nexusmods.com/newvegas/mods/68281",
+        "slots": 0,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Pick 1 ENB: Balanced gritty exterior + strong interior contrast.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-textures",
+    "title": "04. Models, Collision Physics & Textures (Light Visuals + Blood)",
+    "desc": "Consistent collision physics, lightweight general visual upgrades, and a dedicated blood/gore texture upgrade.",
+    "mods": [
+      {
+        "id": "mod-53",
+        "name": "Precision Collision - Clutter NV",
+        "url": "https://www.nexusmods.com/newvegas/mods/54455",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Makes clutter collision meshes accurate and consistent.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-54",
+        "name": "Unnecessary Physics",
+        "url": "https://www.nexusmods.com/newvegas/mods/63475",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Removes janky physics from static props so objects don't explode across rooms.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-55",
+        "name": "Creature Corpses use Vanilla Skeletons",
+        "url": "https://www.nexusmods.com/newvegas/mods/64968",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Prevents stretched/buggy creature ragdolls.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-56",
+        "name": "Canyon Rocks - Mesh FIX",
+        "url": "https://www.nexusmods.com/newvegas/mods/72732",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes floating/broken canyon rock meshes and collisions.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-57",
+        "name": "Tall Billboard Mesh Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/73165",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes billboard meshes and LOD.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-58",
+        "name": "NMCs Texture Pack (Small or Medium)",
+        "url": "https://www.nexusmods.com/newvegas/mods/43135",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Lightweight, faithful upgrade for world/building textures.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-59",
+        "name": "MGs Neat Clutter Retextures",
+        "url": "https://www.nexusmods.com/newvegas/mods/42551",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Clean visual upgrade for everyday wasteland clutter.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-60",
+        "name": "Micro Clutter",
+        "url": "https://www.nexusmods.com/newvegas/mods/74267",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Upgrades small props and items.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-61",
+        "name": "Nut Water Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/75995",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Greatly improves water clarity and shaders.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-62",
+        "name": "Enhanced Blood Textures",
+        "url": "https://www.nexusmods.com/newvegas/mods/34917",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "High-res blood decals, splatters, and pools (requested priority).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-63",
+        "name": "Gore Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/67666",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Upgrades gibs, dismemberment, and gore visuals.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-64",
+        "name": "Enhanced Blood Textures & Gore Overhaul (Merged)",
+        "url": "https://www.nexusmods.com/newvegas/mods/87507",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern combined/updated version of Enhanced Blood + Gore Overhaul.",
+        "onSinitar": false,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-weather",
+    "title": "05. Weather & Lighting (Cycling Weather, Realistic & Interior Lighting)",
+    "desc": "Dynamic cycling weather patterns, realistic ambient lighting, and atmospheric interiors.",
+    "mods": [
+      {
+        "id": "mod-65",
+        "name": "Desert Natural Weathers NV",
+        "url": "https://www.nexusmods.com/newvegas/mods/75437",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern gold-standard cycling weather & ambient lighting overhaul (choose either this OR FNV RWL).",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-66",
+        "name": "FNV Realistic Wasteland Lighting",
+        "url": "https://www.nexusmods.com/newvegas/mods/52037",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Alternative to Desert Natural Weathers (on Sinitar's guide).",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-67",
+        "name": "Apocalyptic Storms",
+        "url": "https://www.nexusmods.com/newvegas/mods/92092",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds intense dust/rad/thunderstorms to weather cycling.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-68",
+        "name": "Rainy Days",
+        "url": "https://www.nexusmods.com/newvegas/mods/57685",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Adds rain weather cycles to the Mojave.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-69",
+        "name": "Dusty Distance Redone",
+        "url": "https://www.nexusmods.com/newvegas/mods/75183",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Realistic atmospheric haze and distant dust.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-70",
+        "name": "MoonlightNVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/77683",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Realistic dynamic moonlight shadows and ambient night lighting.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-71",
+        "name": "Interior Lighting Overhaul (ILO)",
+        "url": "https://www.nexusmods.com/newvegas/mods/35794",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Overhauls interior lighting for darker, atmospheric, realistic interiors.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-72",
+        "name": "Atmospheric Lighting Tweaks",
+        "url": "https://www.nexusmods.com/newvegas/mods/79378",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Enhances ambient interior/exterior lighting balance.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-73",
+        "name": "Strip Lights Region Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/73596",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes Strip lighting pop-in and region bugs.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-74",
+        "name": "Honest Hearts Rain Script Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/64606",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes Zion rain script issues.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-characters",
+    "title": "06. Character & Beautification (General NPC & Player Upgrade)",
+    "desc": "Clean, lore-friendly upgrades for NPCs, faces, hair, and eyes without breaking compatibility.",
+    "mods": [
+      {
+        "id": "mod-75",
+        "name": "Fallout New Vegas Redesigned 3 (NVR3)",
+        "url": "https://www.nexusmods.com/newvegas/mods/56312",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Comprehensive NPC face/character overhaul (requires FCO assets).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-76",
+        "name": "Fallout Character Overhaul (FCO)",
+        "url": "https://www.nexusmods.com/newvegas/mods/54460",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Base character face/skin overhaul (install only core/assets if using NVR3).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-77",
+        "name": "Xenius Character Enhancement",
+        "url": "https://www.nexusmods.com/newvegas/mods/68063",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Clean skin/face texture upgrades.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-78",
+        "name": "Mojave Styles - Hair Replacement Suite",
+        "url": "https://www.nexusmods.com/newvegas/mods/70036",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Upgrades vanilla NPC and player hairstyles.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-79",
+        "name": "Real Eyes",
+        "url": "https://www.nexusmods.com/newvegas/mods/70471",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "High-res realistic eyes.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-80",
+        "name": "Immersive Mouth and Teeth - FNV",
+        "url": "https://www.nexusmods.com/newvegas/mods/66630",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes creepy vanilla teeth/mouths.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-81",
+        "name": "Menace of The New West",
+        "url": "https://www.nexusmods.com/newvegas/mods/78217",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Upgrades super mutant & creature visuals/variants.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-pipboy",
+    "title": "07. Pip-Boy (Minimalist + High Resolution)",
+    "desc": "Minimalist handheld Pip-Boy replacer with crisp high-resolution screen and hardcore status counters.",
+    "mods": [
+      {
+        "id": "mod-82",
+        "name": "A Familiar Friend - Pip-Boy 2500 (Handheld)",
+        "url": "https://www.nexusmods.com/newvegas/mods/38844",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Minimalist handheld Pip-Boy 2500 \u2014 no bulky arm-brace clipping with Power Armor!",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-83",
+        "name": "Pip-Boy 2500 Retexture",
+        "url": "https://www.nexusmods.com/newvegas/mods/64594",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "High-res texture upgrade for the Pip-Boy 2500.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-84",
+        "name": "Handheld Pip-Boy Weapon Clipping Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/81332",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes weapon/arm clipping with handheld Pip-Boy.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-85",
+        "name": "High Resolution Screens",
+        "url": "https://www.nexusmods.com/newvegas/mods/77989",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Makes the Pip-Boy screen razor-sharp at 1080p/1440p/4K.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-86",
+        "name": "Pip-Boy Shading Fix NVSE",
+        "url": "https://www.nexusmods.com/newvegas/mods/77957",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes Pip-Boy lighting/shading bugs.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-87",
+        "name": "Pip-Boy Counters For Rads And Hardcore Needs",
+        "url": "https://www.nexusmods.com/newvegas/mods/62364",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Displays exact rads, hunger, thirst, and sleep on Pip-Boy.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-88",
+        "name": "SmoothLight - Pip-Boy light enhancer",
+        "url": "https://www.nexusmods.com/newvegas/mods/45352",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Smooth, realistic Pip-Boy flashlight.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-landscapes",
+    "title": "08. Landscapes (All Recommended Landscape Mods)",
+    "desc": "Complete suite of recommended landscape, flora, and terrain enhancements.",
+    "mods": [
+      {
+        "id": "mod-89",
+        "name": "Enhanced Landscapes",
+        "url": "https://www.nexusmods.com/newvegas/mods/69406",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Improves terrain, rocks, and Mojave landscape detail.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-90",
+        "name": "Zion Landscape Enhanced",
+        "url": "https://www.nexusmods.com/newvegas/mods/88337",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Enhances Honest Hearts / Zion Canyon terrain.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-91",
+        "name": "Mojave Sandy Desert",
+        "url": "https://www.nexusmods.com/newvegas/mods/55328",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Realistic desert sand and ground textures.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-92",
+        "name": "Wasteland Flora Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/39856",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Overhauls Mojave trees, cacti, and desert flora.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-93",
+        "name": "Grass Remesh",
+        "url": "https://www.nexusmods.com/newvegas/mods/85926",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Cleaner, better-performing grass meshes.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-94",
+        "name": "Landscape Disposition Fix",
+        "url": "https://www.nexusmods.com/newvegas/mods/73937",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Fixes floating rocks, grass, and terrain seams.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-armor",
+    "title": "09. Armor & Clothing (T-51b, Power Armor UI & 1-Handed Heavy Weapons)",
+    "desc": "Tailored for a full Power Armor (T-51b) playthrough: bulky classic PA proportions, one-handed heavy weapons, PA visor HUD, and high-res textures for all Power Armors.",
+    "mods": [
+      {
+        "id": "mod-95",
+        "name": "Titans of The New West 2.0",
+        "url": "https://www.nexusmods.com/newvegas/mods/78688",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "pa"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Makes Power Armor imposing & bulky like classic Fallout AND enables 1-handed heavy weapons (Flamer, Minigun, Gatling) in Power Armor!",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-96",
+        "name": "Power Armor Visual Enhancement (PAVE)",
+        "url": "https://www.nexusmods.com/newvegas/mods/74786",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "pa"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: High-res texture & glove overhaul for ALL Power Armor types (T-51b, T-45d, Remnants, etc.).",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-97",
+        "name": "PN4 T51b Power Armor",
+        "url": "https://www.nexusmods.com/newvegas/mods/76773",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "pa"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Dedicated high-detail T-51b Power Armor replacer.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-98",
+        "name": "The Classic More True T-51b Power Armor",
+        "url": "https://www.nexusmods.com/newvegas/mods/47947",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [
+          "pa"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Buffs T-51b stats/DT to match its lore-accurate pinnacle status.",
+        "onSinitar": false,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-99",
+        "name": "Simple Power Armor HUD",
+        "url": "https://www.nexusmods.com/newvegas/mods/86369",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [
+          "pa"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Adds a sleek Fallout 4-style Power Armor visor HUD overlay.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-100",
+        "name": "Fallout 4 Power Armor Features",
+        "url": "https://www.nexusmods.com/newvegas/mods/65417",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "pa"
+        ],
+        "notes": "Adds FO4-style PA impact landing, heavy footsteps, and PA mechanics.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-101",
+        "name": "ADAM Reborn",
+        "url": "https://www.nexusmods.com/newvegas/mods/61390",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "High-res overhaul for NCR Ranger & Riot Gear armors.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-102",
+        "name": "T45d Power Armor Replacement",
+        "url": "https://www.nexusmods.com/newvegas/mods/47488",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "pa"
+        ],
+        "notes": "Upgrades T-45d Power Armor visuals.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-103",
+        "name": "aMidianBorn NV Book Of Water",
+        "url": "https://www.nexusmods.com/newvegas/mods/39873",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "General high-res armor & weapon texture upgrades.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-104",
+        "name": "Distributed Necklaces and Chains",
+        "url": "https://www.nexusmods.com/newvegas/mods/56198",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Adds visual variety to wasteland NPCs.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-105",
+        "name": "Headgear Is Important",
+        "url": "https://www.nexusmods.com/newvegas/mods/61929",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Improves helmets, hats, and headgear variety.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-weapons",
+    "title": "10. Weapons, Heavy Flamer & Brutal Combat Damage",
+    "desc": "Focused on Heavy Flamer viability, realistic fire reactions, global weapon improvements, and unforgiving combat lethality.",
+    "mods": [
+      {
+        "id": "mod-106",
+        "name": "Pyromaniac - Make Flamethrowers Great Again",
+        "url": "https://www.nexusmods.com/newvegas/mods/69738",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "flamer"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Rebalances and upgrades all Flamers/Incinerators, making Heavy Flamer builds viable end-game.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-107",
+        "name": "BURN - Hardcore Fire Effects",
+        "url": "https://www.nexusmods.com/newvegas/mods/76060",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "flamer",
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Realistic fire propagation, enemy panic/burn reactions, and hardcore flame damage.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-108",
+        "name": "Classic Flamer Replacer",
+        "url": "https://www.nexusmods.com/newvegas/mods/70656",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "flamer"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Classic Fallout heavy flamer model/visuals.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-109",
+        "name": "BLEED (or BLEEDLESS)",
+        "url": "https://www.nexusmods.com/newvegas/mods/61141",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Brutal, unforgiving combat damage & bleeding for both player and NPCs.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-110",
+        "name": "EVE - Essential Visual Enhancements",
+        "url": "https://www.nexusmods.com/newvegas/mods/42666",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "flamer"
+        ],
+        "notes": "Upgrades energy, plasma, and flame VFX, muzzle flashes, and ash/goo piles.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-111",
+        "name": "EXE - Effect teXtures Enhanced",
+        "url": "https://www.nexusmods.com/newvegas/mods/62989",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "flamer"
+        ],
+        "notes": "Enhances fire, smoke, and explosion particle textures.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-112",
+        "name": "IMPACT",
+        "url": "https://www.nexusmods.com/newvegas/mods/57113",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Realistic bullet & energy impact decals across surfaces.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-113",
+        "name": "Weapon Mesh Improvement Mod (WMIM)",
+        "url": "https://www.nexusmods.com/newvegas/mods/65052",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Fixes vanilla weapon iron-sights, meshes, and UV maps globally.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-114",
+        "name": "The Weapon Mod Menu",
+        "url": "https://www.nexusmods.com/newvegas/mods/44515",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Allows attaching/detaching weapon mods freely.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-115",
+        "name": "Weapon Requirements System",
+        "url": "https://www.nexusmods.com/newvegas/mods/69161",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Makes weapon skill/strength requirements meaningful.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-116",
+        "name": "Immersive Recoil 2.0",
+        "url": "https://www.nexusmods.com/newvegas/mods/61973",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Realistic, skill-based weapon recoil.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-117",
+        "name": "NAWEMO - NPCs use Ammo Variants & Weapon Mods",
+        "url": "https://www.nexusmods.com/newvegas/mods/65499",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Enemies use AP/HP/special ammo and modded weapons.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-animations",
+    "title": "11. Animations (Movement, Weapons & Interactions)",
+    "desc": "Global animation upgrades for smoother movement, weapon handling, and first-person immersion.",
+    "mods": [
+      {
+        "id": "mod-118",
+        "name": "Diagonal Movement",
+        "url": "https://www.nexusmods.com/newvegas/mods/64333",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Allows natural 8-directional diagonal movement.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-119",
+        "name": "360 Movement",
+        "url": "https://www.nexusmods.com/newvegas/mods/71940",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Smooth 360-degree third-person movement.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-120",
+        "name": "Smooth True Iron Sights Camera",
+        "url": "https://www.nexusmods.com/newvegas/mods/69074",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Smooths ADS/iron-sight transitions.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-121",
+        "name": "Hit's Anims - Season 1, 2 & 3",
+        "url": "https://www.nexusmods.com/newvegas/mods/73856",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern kNVSE first-person weapon & reload animations.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-122",
+        "name": "B42 Weapon Inertia",
+        "url": "https://www.nexusmods.com/newvegas/mods/64335",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Adds realistic weight and sway to heavy weapons & guns.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-123",
+        "name": "B42 Quickthrow",
+        "url": "https://www.nexusmods.com/newvegas/mods/66686",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Dedicated grenade/throwable hotkey.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-124",
+        "name": "B42 Inspect",
+        "url": "https://www.nexusmods.com/newvegas/mods/71624",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Weapon inspect animation.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-125",
+        "name": "B42 True Leaning",
+        "url": "https://www.nexusmods.com/newvegas/mods/81872",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Tactical Q/E leaning around cover.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-126",
+        "name": "B42 Interact - Animated Interactions",
+        "url": "https://www.nexusmods.com/newvegas/mods/83096",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: First-person animations for picking up items and doors.",
+        "onSinitar": false,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-quests",
+    "title": "12. Quests & New Lands (Naturally Integrated)",
+    "desc": "Lore-friendly quests and encounters that blend seamlessly into a normal Mojave playthrough.",
+    "mods": [
+      {
+        "id": "mod-127",
+        "name": "The Someguy Series (Master)",
+        "url": "https://www.nexusmods.com/newvegas/mods/48925",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Required master for New Vegas Bounties.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-128",
+        "name": "New Vegas Bounties I",
+        "url": "https://www.nexusmods.com/newvegas/mods/37310",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Seamless bounty-hunting questline across the Mojave.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-129",
+        "name": "Autumn Leaves",
+        "url": "https://www.nexusmods.com/newvegas/mods/50146",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Atmospheric, dialogue-heavy mystery quest integrated near Novac.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-130",
+        "name": "The New Bison Steve Hotel & Lucky Casino",
+        "url": "https://www.nexusmods.com/newvegas/mods/40433",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Rebuild and run Primm's Bison Steve Hotel naturally.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-131",
+        "name": "Zion Trail",
+        "url": "https://www.nexusmods.com/newvegas/mods/61939",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Adds a natural overland trail/quests leading to Zion.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-132",
+        "name": "The Collector",
+        "url": "https://www.nexusmods.com/newvegas/mods/39807",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Adds collectible lore-friendly items across the wasteland.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-gameplay",
+    "title": "13. Gameplay Overhauls (Encounters, AI, Hardcore & Economy)",
+    "desc": "Brings the Mojave to life with random encounters, smarter enemy tactics, hardcore survival, and a rebalanced economy.",
+    "mods": [
+      {
+        "id": "mod-133",
+        "name": "The Living Desert",
+        "url": "https://www.nexusmods.com/newvegas/mods/64623",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds hundreds of dynamic patrols, travelers, caravans, and reactive faction encounters.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-134",
+        "name": "Mojave Wildlife",
+        "url": "https://www.nexusmods.com/newvegas/mods/64638",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Populates the wasteland with realistic creature spawns.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-135",
+        "name": "Mojave Raiders (or Lite)",
+        "url": "https://www.nexusmods.com/newvegas/mods/90464",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds dynamic raider ambushes and camps.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-136",
+        "name": "JSawyer Ultimate Edition",
+        "url": "https://www.nexusmods.com/newvegas/mods/61592",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Director's-cut hardcore balance overhaul (lower HP, tighter carry weight, realistic survival).",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-137",
+        "name": "Enemy AI - Tactics - NPC Healing",
+        "url": "https://www.nexusmods.com/newvegas/mods/39058",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NPCs flank, take cover, and use stimpaks/chems tactically.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-138",
+        "name": "Economy Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/62899",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Overhauls vendor prices, caps scarcity, and barter balance.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-139",
+        "name": "JAM - Just Assorted Mods",
+        "url": "https://www.nexusmods.com/newvegas/mods/66666",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern all-in-one Sprint, Bullet Time, Hitmarkers, Loot Menu, and Dynamic Crosshair.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-140",
+        "name": "Perks For NPCs",
+        "url": "https://www.nexusmods.com/newvegas/mods/73345",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Gives enemies and NPCs real perks to match the player.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-141",
+        "name": "Take Chems Make Fiends",
+        "url": "https://www.nexusmods.com/newvegas/mods/63582",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Adds chem-fueled Fiend encounters and mechanics.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-perks",
+    "title": "14. Perks & Traits (Balance, Immersion & PA/Flamer Synergy)",
+    "desc": "Rebalances vanilla perks and adds immersive build-defining traits.",
+    "mods": [
+      {
+        "id": "mod-142",
+        "name": "Perk Rework",
+        "url": "https://www.nexusmods.com/newvegas/mods/64213",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Balances weak/broken vanilla perks.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-143",
+        "name": "Sweet 6 Shooter Perks",
+        "url": "https://www.nexusmods.com/newvegas/mods/73438",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Balanced, lore-friendly perk expansion.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-144",
+        "name": "Ultimate Unarmed and Melee Perks Tweaks",
+        "url": "https://www.nexusmods.com/newvegas/mods/65947",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Rebalances melee/unarmed perks.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-145",
+        "name": "Lessons Learned Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/65700",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes and improves Lessons Learned.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-146",
+        "name": "Meltdown NVSE Upgrade",
+        "url": "https://www.nexusmods.com/newvegas/mods/65718",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Improves Meltdown perk behavior.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-147",
+        "name": "Plasma Spaz Redux",
+        "url": "https://www.nexusmods.com/newvegas/mods/64035",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Improves Plasma Spaz perk.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-148",
+        "name": "Anatomic Perks",
+        "url": "https://www.nexusmods.com/newvegas/mods/65648",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Immersive limb/anatomy-based perks.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-149",
+        "name": "Well Rested Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/64628",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Improves sleeping/rested mechanics.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-150",
+        "name": "Gifted",
+        "url": "https://www.nexusmods.com/newvegas/mods/60855",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Classic Fallout trait.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-151",
+        "name": "A Trait Mod",
+        "url": "https://www.nexusmods.com/newvegas/mods/67885",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Adds balanced new character traits.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-karma",
+    "title": "15. Karma (Realistic & Meaningful)",
+    "desc": "Makes Karma actually matter in the Mojave.",
+    "mods": [
+      {
+        "id": "mod-152",
+        "name": "Simple Karma Overhaul / Karma Perks",
+        "url": "https://www.nexusmods.com/newvegas/mods/99902",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Ties Karma to meaningful perks, NPC reactions, and consequences.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-153",
+        "name": "A Crime Against Nature",
+        "url": "https://www.nexusmods.com/newvegas/mods/67853",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Expands karma/reputation consequences for heinous acts.",
+        "onSinitar": true,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-154",
+        "name": "Cannibal Reborn",
+        "url": "https://www.nexusmods.com/newvegas/mods/64789",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Overhauls the Cannibal perk & karma impact.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-minor",
+    "title": "16. Minor Gameplay, Immersion & Reactivating Trading Routes",
+    "desc": "Reactivates Mojave trading routes/caravans and adds grounded hardcore QoL mechanics.",
+    "mods": [
+      {
+        "id": "mod-155",
+        "name": "Mojave Merchants and Desert Dealers",
+        "url": "https://www.nexusmods.com/newvegas/mods/72624",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds and reactivates traveling merchants and desert trading routes.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-156",
+        "name": "Immersive Fast Travel with Caravan",
+        "url": "https://www.nexusmods.com/newvegas/mods/98720",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Lets you travel between towns via active caravan routes.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-157",
+        "name": "Better Caravan",
+        "url": "https://www.nexusmods.com/newvegas/mods/81002",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Makes the Caravan card game and merchant interactions smoother.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-158",
+        "name": "First Aid NVSE - Heal & Use Items on NPCs",
+        "url": "https://www.nexusmods.com/newvegas/mods/66701",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Heal wounded NPCs and allies directly.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-159",
+        "name": "Doctors Take Time To Heal",
+        "url": "https://www.nexusmods.com/newvegas/mods/60398",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds realistic time passage when treated by doctors.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-160",
+        "name": "Food Scraps",
+        "url": "https://www.nexusmods.com/newvegas/mods/70827",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds realistic food/survival scavenging.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-161",
+        "name": "Ammo Crafting Schematics",
+        "url": "https://www.nexusmods.com/newvegas/mods/41013",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Deepens ammo/flamer fuel crafting.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-162",
+        "name": "Buy or Steal",
+        "url": "https://www.nexusmods.com/newvegas/mods/64575",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Buy displayed shop items directly instead of accidentally stealing.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-163",
+        "name": "VATS Ignores Teammates (NVSE)",
+        "url": "https://www.nexusmods.com/newvegas/mods/66689",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Prevents VATS from targeting your own companions.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-164",
+        "name": "Melee Reach Fixed",
+        "url": "https://www.nexusmods.com/newvegas/mods/57729",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes unrealistic melee hitboxes.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-towns",
+    "title": "17. Towns & Buildings (Immersive Locations)",
+    "desc": "Expands and enriches existing Mojave towns and interiors without breaking quests.",
+    "mods": [
+      {
+        "id": "mod-165",
+        "name": "The N.V. Interiors Project",
+        "url": "https://www.nexusmods.com/newvegas/mods/43534",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Opens up dozens of boarded-up buildings across the Mojave with lore-friendly loot.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-166",
+        "name": "NV Interiors Project Addon",
+        "url": "https://www.nexusmods.com/newvegas/mods/59757",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Expands NV Interiors further.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-167",
+        "name": "Strip Wall Billboards",
+        "url": "https://www.nexusmods.com/newvegas/mods/56257",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Adds atmospheric billboards to the Strip walls.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-168",
+        "name": "A World Of Pain (AWOP Revised)",
+        "url": "https://www.nexusmods.com/newvegas/mods/71139",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "NOT ON SINITAR'S GUIDE: Adds 100+ lore-friendly underground/wasteland locations (use Revised for balance).",
+        "onSinitar": false,
+        "defaultChecked": false
+      }
+    ]
+  },
+  {
+    "id": "cat-homes",
+    "title": "18. Player Homes (Enhance Vanilla Locations)",
+    "desc": "Upgrades existing vanilla player homes (Novac, Lucky 38, The Sink) rather than adding overpowered custom bunkers.",
+    "mods": [
+      {
+        "id": "mod-169",
+        "name": "Novac Player Home Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/89604",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Overhauls the Novac Motel room with crafting stations and immersive storage.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-170",
+        "name": "A NoVac Player Home Renovation",
+        "url": "https://www.nexusmods.com/newvegas/mods/36134",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Lightweight Novac room upgrade with clean water & storage.",
+        "onSinitar": false,
+        "defaultChecked": false
+      },
+      {
+        "id": "mod-171",
+        "name": "Lucky 38 Suite Reloaded",
+        "url": "https://www.nexusmods.com/newvegas/mods/55540",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Upgrades the vanilla Lucky 38 Presidential Suite.",
+        "onSinitar": false,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-sounds",
+    "title": "19. Sounds (SFX Enhancement Only \u2014 No Radio/Music)",
+    "desc": "Focused purely on realistic gunfire, explosions, UI, and environmental sound effects.",
+    "mods": [
+      {
+        "id": "mod-172",
+        "name": "All Explosion Sounds Overhaul",
+        "url": "https://www.nexusmods.com/newvegas/mods/66946",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Punchy, realistic explosion and heavy ordnance audio.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-173",
+        "name": "AWSOMER (All Weapon Sounds Overhaul)",
+        "url": "https://www.nexusmods.com/newvegas/mods/82789",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Modern overhaul for all weapon firing and reload SFX.",
+        "onSinitar": false,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-174",
+        "name": "Audible Pass Through Bushes Sounds",
+        "url": "https://www.nexusmods.com/newvegas/mods/62734",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Adds realistic foliage rustling sounds.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-175",
+        "name": "No More Double Open And Close Sounds",
+        "url": "https://www.nexusmods.com/newvegas/mods/65554",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Fixes annoying double-trigger door/container audio.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-176",
+        "name": "Some UI Sounds (SUS)",
+        "url": "https://www.nexusmods.com/newvegas/mods/77842",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Crisp, clean UI sound effects.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-177",
+        "name": "Immersive Pickup Sounds",
+        "url": "https://www.nexusmods.com/newvegas/mods/65794",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Distinct SFX when picking up different item types.",
+        "onSinitar": true,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-companions",
+    "title": "20. Companions (Better & Smarter Existing Companions)",
+    "desc": "Improves vanilla companion AI, commands, and perks without adding new custom companions.",
+    "mods": [
+      {
+        "id": "mod-178",
+        "name": "JIP Companions Command and Control",
+        "url": "https://www.nexusmods.com/newvegas/mods/50468",
+        "slots": 1,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Essential tactical HUD & AI control for all vanilla companions.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-179",
+        "name": "Companion and Perk Tweaks",
+        "url": "https://www.nexusmods.com/newvegas/mods/69509",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Balances and improves vanilla companion perks & stats.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-180",
+        "name": "Better Companions - All In One",
+        "url": "https://www.nexusmods.com/newvegas/mods/66828",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "NOT ON SINITAR'S GUIDE: Smarter companion combat AI, infinite ammo toggle, and teleporting.",
+        "onSinitar": false,
+        "defaultChecked": true
+      }
+    ]
+  },
+  {
+    "id": "cat-utilities",
+    "title": "21. Utilities, HUD & Various QoL / Hardcore Additions",
+    "desc": "Quality-of-life HUD improvements, hardcore indicators, and neat wasteland additions.",
+    "mods": [
+      {
+        "id": "mod-181",
+        "name": "FOV Slider",
+        "url": "https://www.nexusmods.com/newvegas/mods/55085",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Adjustable field of view via MCM.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-182",
+        "name": "One HUD - oHUD",
+        "url": "https://www.nexusmods.com/newvegas/mods/44757",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Auto-hides HUD elements for maximum immersion.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-183",
+        "name": "Vanilla HUD Remastered",
+        "url": "https://www.nexusmods.com/newvegas/mods/64102",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Crisp, high-res vanilla HUD icons.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-184",
+        "name": "World Map HD",
+        "url": "https://www.nexusmods.com/newvegas/mods/82979",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "High-resolution Mojave world map.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-185",
+        "name": "Pause Menu HD",
+        "url": "https://www.nexusmods.com/newvegas/mods/63934",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "High-resolution pause/main menu assets.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-186",
+        "name": "JIP Improved Recipe Menu",
+        "url": "https://www.nexusmods.com/newvegas/mods/59638",
+        "slots": 0,
+        "priority": "Essential",
+        "tags": [],
+        "notes": "Shows all crafting recipes clearly (great for flamer fuel & hardcore cooking).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-187",
+        "name": "HUD Clock",
+        "url": "https://www.nexusmods.com/newvegas/mods/91704",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Displays current in-game time cleanly on HUD.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-188",
+        "name": "HUD Hardcore Needs",
+        "url": "https://www.nexusmods.com/newvegas/mods/91703",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Clean HUD bars for hunger, thirst, and sleep.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-189",
+        "name": "True Condition",
+        "url": "https://www.nexusmods.com/newvegas/mods/78796",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Shows exact item condition percentage.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-190",
+        "name": "Placeable Map Markers",
+        "url": "https://www.nexusmods.com/newvegas/mods/70726",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Place multiple custom markers on your map.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-191",
+        "name": "Worn Backpack",
+        "url": "https://www.nexusmods.com/newvegas/mods/57521",
+        "slots": 1,
+        "priority": "Recommended",
+        "tags": [
+          "hardcore"
+        ],
+        "notes": "Adds a lore-friendly wearable backpack for hardcore carry weight.",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-192",
+        "name": "Any Glasses With Any Mask Revised",
+        "url": "https://www.nexusmods.com/newvegas/mods/75689",
+        "slots": 0,
+        "priority": "Recommended",
+        "tags": [],
+        "notes": "Wear glasses with helmets/masks (pluginless).",
+        "onSinitar": true,
+        "defaultChecked": true
+      },
+      {
+        "id": "mod-193",
+        "name": "Mojave Straycats",
+        "url": "https://www.nexusmods.com/newvegas/mods/70220",
+        "slots": 1,
+        "priority": "Optional",
+        "tags": [],
+        "notes": "Adds ambient stray cats to Mojave towns.",
+        "onSinitar": true,
+        "defaultChecked": false
+      }
+    ]
+  }
+];
+    const STORAGE_KEY = "fnv_mod_checklist_v1";
+
+    let checkedState = {};
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        checkedState = JSON.parse(saved);
+      } else {
+        DATA.forEach(cat => cat.mods.forEach(m => {
+          checkedState[m.id] = m.defaultChecked;
+        }));
+      }
+    } catch (e) {
+      DATA.forEach(cat => cat.mods.forEach(m => {
+        checkedState[m.id] = m.defaultChecked;
+      }));
+    }
+
+    let currentFilter = "all";
+    let searchTerm = "";
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState)); } catch (e) {}
+    }
+
+    function updateCounters() {
+      let selected = 0;
+      let plugins = 0;
+      let external = 0;
+
+      DATA.forEach(cat => {
+        let catSelected = 0;
+        cat.mods.forEach(m => {
+          if (checkedState[m.id]) {
+            selected++;
+            catSelected++;
+            plugins += m.slots;
+            if (!m.onSinitar) external++;
+          }
+        });
+        const el = document.getElementById("count-" + cat.id);
+        if (el) el.textContent = `${catSelected} / ${cat.mods.length} selected`;
+      });
+
+      const modEl = document.getElementById("modCounter");
+      modEl.innerHTML = `Selected: <span>${selected}</span> / 245`;
+      modEl.classList.toggle("over", selected > 245);
+
+      const plugEl = document.getElementById("pluginCounter");
+      plugEl.innerHTML = `Est. Plugins: <span>${plugins}</span> / 255`;
+      plugEl.classList.toggle("over", plugins > 255);
+
+      document.getElementById("externalCounter").innerHTML = `Not on Sinitar: <span>${external}</span>`;
+    }
+
+    function matchesFilter(m) {
+      if (searchTerm) {
+        const hay = (m.name + " " + m.notes + " " + m.tags.join(" ")).toLowerCase();
+        if (!hay.includes(searchTerm)) return false;
+      }
+      if (currentFilter === "cut") return m.tags.includes("cut");
+      if (currentFilter === "external") return !m.onSinitar;
+      if (currentFilter === "pa") return m.tags.includes("pa");
+      if (currentFilter === "flamer") return m.tags.includes("flamer");
+      if (currentFilter === "essential") return m.priority === "Essential";
+      return true;
+    }
+
+    function render() {
+      const container = document.getElementById("categoriesContainer");
+      container.innerHTML = "";
+
+      DATA.forEach(cat => {
+        const visibleMods = cat.mods.filter(matchesFilter);
+        if (visibleMods.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "category";
+
+        const header = document.createElement("div");
+        header.className = "cat-header";
+        header.innerHTML = `
+          <div>
+            <h2 class="cat-title">${cat.title}</h2>
+            <p class="cat-desc">${cat.desc}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="cat-select-all">Select All</button>
+            <button type="button" class="cat-deselect-all">Deselect All</button>
+            <div class="cat-count" id="count-${cat.id}">0 / ${cat.mods.length} selected</div>
+          </div>
+        `;
+
+        const list = document.createElement("div");
+        list.className = "mod-list";
+
+        header.querySelector(".cat-select-all").addEventListener("click", (e) => {
+          e.stopPropagation();
+          visibleMods.forEach(m => { checkedState[m.id] = true; });
+          saveState();
+          render();
+        });
+
+        header.querySelector(".cat-deselect-all").addEventListener("click", (e) => {
+          e.stopPropagation();
+          visibleMods.forEach(m => { checkedState[m.id] = false; });
+          saveState();
+          render();
+        });
+
+        header.addEventListener("click", () => {
+          list.classList.toggle("hidden");
+        });
+
+        visibleMods.forEach(m => {
+          const row = document.createElement("div");
+          row.className = "mod-row";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = !!checkedState[m.id];
+          cb.addEventListener("change", () => {
+            checkedState[m.id] = cb.checked;
+            saveState();
+            updateCounters();
+          });
+
+          const info = document.createElement("div");
+          info.innerHTML = `
+            <div class="mod-name"><a href="${m.url}" target="_blank" rel="noopener noreferrer">${m.name}</a></div>
+            <div class="mod-notes">${m.notes}</div>
+          `;
+
+          const badges = document.createElement("div");
+          badges.className = "badges";
+          const prioClass = m.priority === "Essential" ? "b-essential" : (m.priority === "Recommended" ? "b-recommended" : "b-optional");
+          badges.innerHTML = `<span class="badge ${prioClass}">${m.priority}</span>`;
+          if (m.tags.includes("cut")) {
+            badges.innerHTML += `<span class="badge b-cut">Cut Content</span>`;
+          }
+          if (!m.onSinitar) {
+            badges.innerHTML += `<span class="badge b-external">Not on Sinitar</span>`;
+          } else {
+            badges.innerHTML += `<span class="badge b-sinitar">On Sinitar</span>`;
+          }
+          badges.innerHTML += `<span class="badge b-plugin">${m.slots > 0 ? m.slots + " ESP/ESM" : "No Plugin"}</span>`;
+
+          row.appendChild(cb);
+          row.appendChild(info);
+          row.appendChild(badges);
+          list.appendChild(row);
+        });
+
+        section.appendChild(header);
+        section.appendChild(list);
+        container.appendChild(section);
+      });
+
+      updateCounters();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    document.getElementById("filterGroup").addEventListener("click", e => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#filterGroup button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentFilter = e.target.dataset.filter;
+      render();
+    });
+
+    document.getElementById("btnSelectRecommended").addEventListener("click", () => {
+      DATA.forEach(cat => cat.mods.forEach(m => {
+        checkedState[m.id] = m.defaultChecked;
+      }));
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnClearAll").addEventListener("click", () => {
+      DATA.forEach(cat => cat.mods.forEach(m => {
+        checkedState[m.id] = false;
+      }));
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      let lines = ["FALLOUT: NEW VEGAS — SELECTED MOD LIST", "======================================", ""];
+      let count = 0;
+      DATA.forEach(cat => {
+        const chosen = cat.mods.filter(m => checkedState[m.id]);
+        if (chosen.length === 0) return;
+        lines.push(cat.title);
+        chosen.forEach(m => {
+          count++;
+          const tag = m.onSinitar ? "[On Sinitar]" : "[Not on Sinitar]";
+          lines.push(`  [x] ${m.name} ${tag} — ${m.url}`);
+        });
+        lines.push("");
+      });
+      lines.push(`Total Selected: ${count} / 245`);
+      const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "fnv-selected-mods.txt";
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
