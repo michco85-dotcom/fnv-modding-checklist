@@ -272,8 +272,9 @@
         <button data-filter="essential">Essential Only</button>
       </div>
       <div class="btn-group">
+        <button id="btnSelectAll">Select All</button>
+        <button id="btnDeselectAll">Deselect All</button>
         <button id="btnSelectRecommended">Select Recommended</button>
-        <button id="btnClearAll">Clear All</button>
         <button id="btnExport">Export Checklist (.txt)</button>
       </div>
     </div>
@@ -2859,17 +2860,25 @@
       render();
     });
 
-    document.getElementById("btnSelectRecommended").addEventListener("click", () => {
+    document.getElementById("btnSelectAll").addEventListener("click", () => {
       DATA.forEach(cat => cat.mods.forEach(m => {
-        checkedState[m.id] = m.defaultChecked;
+        checkedState[m.id] = true;
       }));
       saveState();
       render();
     });
 
-    document.getElementById("btnClearAll").addEventListener("click", () => {
+    document.getElementById("btnDeselectAll").addEventListener("click", () => {
       DATA.forEach(cat => cat.mods.forEach(m => {
         checkedState[m.id] = false;
+      }));
+      saveState();
+      render();
+    });
+
+    document.getElementById("btnSelectRecommended").addEventListener("click", () => {
+      DATA.forEach(cat => cat.mods.forEach(m => {
+        checkedState[m.id] = m.defaultChecked;
       }));
       saveState();
       render();
